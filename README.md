@@ -82,7 +82,7 @@ ylui/
 
 Requirements: Node.js ≥ 20.9 and npm 10+ or pnpm 10.
 
-The repository declares both `workspaces` (npm) and `pnpm-workspace.yaml` (pnpm), and internal dependencies use matching versions that link locally in either package manager. Builds work with both npm-based and pnpm-based hosts:
+The repository declares both `workspaces` (npm) and `pnpm-workspace.yaml` (pnpm), and internal dependencies use matching versions that link locally in either package manager. Builds work with both npm-based and pnpm-based hosts. A `package-lock.json` is committed so Node 22 / npm 10 hosts install deterministically without hitting npm 10's upstream arborist `edgesOut` crash; regenerate it with npm 11.6+ when dependencies change.
 
 ```bash
 npm install           # or: pnpm install
