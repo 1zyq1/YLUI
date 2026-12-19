@@ -1,0 +1,7 @@
+.yl-alert-dialog__content {
+  max-width: 440px;
+}
+
+.yl-alert-dialog__content .yl-dialog__header {
+  padding-right: 0;
+}

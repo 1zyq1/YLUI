@@ -1,0 +1,88 @@
+.yl-pagination {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow-x: auto;
+  font-family: var(--yl-font-sans);
+}
+
+.yl-pagination__list {
+  display: flex;
+  align-items: center;
+  gap: var(--yl-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yl-pagination__item {
+  display: flex;
+  list-style: none;
+}
+
+.yl-pagination__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: var(--yl-border-width) solid transparent;
+  border-radius: var(--yl-radius-sm);
+  background-color: transparent;
+  color: var(--yl-muted-foreground);
+  font-family: inherit;
+  font-size: var(--yl-text-sm-size);
+  font-weight: var(--yl-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--yl-duration-fast) var(--yl-ease-standard),
+    border-color var(--yl-duration-fast) var(--yl-ease-standard),
+    color var(--yl-duration-fast) var(--yl-ease-standard),
+    box-shadow var(--yl-duration-fast) var(--yl-ease-standard),
+    opacity var(--yl-duration-fast) var(--yl-ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.yl-pagination__button:hover:not(:disabled):not([aria-current="page"]) {
+  background-color: var(--yl-muted);
+  color: var(--yl-foreground);
+}
+
+.yl-pagination__button:focus-visible {
+  outline: 2px solid var(--yl-ring);
+  outline-offset: 2px;
+}
+
+.yl-pagination__button[aria-current="page"] {
+  border-color: var(--yl-primary);
+  background-color: var(--yl-primary);
+  color: var(--yl-primary-foreground);
+  box-shadow: var(--yl-shadow-xs);
+}
+
+.yl-pagination__button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.yl-pagination__button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.yl-pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--yl-muted-foreground);
+}
+
+.yl-pagination__ellipsis svg {
+  width: 16px;
+  height: 16px;
+}

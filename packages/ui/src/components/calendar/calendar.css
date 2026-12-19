@@ -1,0 +1,170 @@
+.yl-calendar {
+  --yl-calendar-cell: 36px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--yl-space-3);
+  width: fit-content;
+  padding: 12px;
+  border: var(--yl-border-width) solid var(--yl-border);
+  border-radius: var(--yl-radius-lg);
+  background-color: var(--yl-surface);
+  color: var(--yl-foreground);
+  font-family: var(--yl-font-sans);
+  box-shadow: var(--yl-shadow-xs);
+}
+
+.yl-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--yl-space-2);
+}
+
+.yl-calendar__heading {
+  margin: 0;
+  color: var(--yl-foreground);
+  font-size: var(--yl-text-sm-size);
+  font-weight: var(--yl-font-weight-semibold);
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  text-align: center;
+}
+
+.yl-calendar__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--yl-radius-sm);
+  background-color: transparent;
+  color: var(--yl-muted-foreground);
+  cursor: pointer;
+  transition:
+    background-color var(--yl-duration-fast) var(--yl-ease-standard),
+    color var(--yl-duration-fast) var(--yl-ease-standard),
+    opacity var(--yl-duration-fast) var(--yl-ease-standard);
+}
+
+.yl-calendar__nav:hover:not(:disabled) {
+  background-color: var(--yl-muted);
+  color: var(--yl-foreground);
+}
+
+.yl-calendar__nav:focus-visible {
+  outline: 2px solid var(--yl-ring);
+  outline-offset: 2px;
+}
+
+.yl-calendar__nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.yl-calendar__nav svg {
+  width: 15px;
+  height: 15px;
+}
+
+.yl-calendar__grid {
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.yl-calendar__weekday {
+  width: var(--yl-calendar-cell);
+  height: 28px;
+  padding: 0;
+  color: var(--yl-muted-foreground);
+  font-size: 11px;
+  font-weight: var(--yl-font-weight-medium);
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+}
+
+.yl-calendar__cell {
+  padding: 1px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.yl-calendar__day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--yl-calendar-cell);
+  height: var(--yl-calendar-cell);
+  padding: 0;
+  border: 0;
+  border-radius: var(--yl-radius-md);
+  background-color: transparent;
+  color: var(--yl-foreground);
+  font-family: inherit;
+  font-size: var(--yl-text-sm-size);
+  font-weight: var(--yl-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--yl-duration-fast) var(--yl-ease-standard),
+    color var(--yl-duration-fast) var(--yl-ease-standard),
+    box-shadow var(--yl-duration-fast) var(--yl-ease-standard);
+}
+
+.yl-calendar__day:hover:not([data-disabled]):not([data-selected]) {
+  background-color: var(--yl-muted);
+}
+
+.yl-calendar__day:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--yl-ring);
+}
+
+.yl-calendar__day[data-outside] {
+  color: var(--yl-muted-foreground);
+  opacity: 0.6;
+}
+
+.yl-calendar__day[data-today]:not([data-selected]) {
+  background-color: var(--yl-primary-subtle);
+  color: var(--yl-primary);
+  font-weight: var(--yl-font-weight-semibold);
+  box-shadow: inset 0 0 0 1px var(--yl-primary-border);
+}
+
+.yl-calendar__day[data-selected] {
+  background-color: var(--yl-primary);
+  color: var(--yl-primary-foreground);
+  font-weight: var(--yl-font-weight-semibold);
+  box-shadow: var(--yl-shadow-xs);
+}
+
+.yl-calendar__day[data-selected]:focus-visible {
+  box-shadow:
+    var(--yl-shadow-xs),
+    0 0 0 2px var(--yl-surface),
+    0 0 0 4px var(--yl-ring);
+}
+
+.yl-calendar__day[data-disabled] {
+  color: var(--yl-muted-foreground);
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.yl-calendar__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--yl-space-2);
+  padding-top: 10px;
+  border-top: var(--yl-border-width) solid var(--yl-border);
+  color: var(--yl-muted-foreground);
+  font-size: var(--yl-text-xs-size);
+}

@@ -1,0 +1,514 @@
+@import "tailwindcss";
+@import "ylui/styles.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-background: var(--yl-background);
+  --color-surface: var(--yl-surface);
+  --color-foreground: var(--yl-foreground);
+  --color-muted: var(--yl-muted);
+  --color-muted-foreground: var(--yl-muted-foreground);
+  --color-secondary: var(--yl-secondary);
+  --color-border: var(--yl-border);
+  --color-border-strong: var(--yl-border-strong);
+  --color-primary: var(--yl-primary);
+  --color-primary-foreground: var(--yl-primary-foreground);
+  --color-primary-soft: var(--yl-primary-soft);
+  --color-primary-border: var(--yl-primary-border);
+  --color-destructive: var(--yl-destructive);
+  --color-destructive-soft: var(--yl-destructive-soft);
+  --color-success: var(--yl-success);
+  --color-success-soft: var(--yl-success-soft);
+  --color-warning: var(--yl-warning);
+  --color-warning-soft: var(--yl-warning-soft);
+  --color-info: var(--yl-info);
+  --color-info-soft: var(--yl-info-soft);
+
+  --font-sans: var(--yl-font-sans);
+  --font-mono: var(--yl-font-mono);
+
+  --radius-sm: var(--yl-radius-sm);
+  --radius-md: var(--yl-radius-md);
+  --radius-lg: var(--yl-radius-lg);
+  --radius-xl: var(--yl-radius-xl);
+}
+
+@layer base {
+  :root {
+    --yl-font-sans:
+      var(--font-geist-sans), "Geist", "Geist Sans", ui-sans-serif, system-ui, -apple-system,
+      BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --yl-font-mono:
+      var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+      Consolas, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--yl-background);
+    color: var(--yl-foreground);
+    font-family: var(--yl-font-sans);
+    font-feature-settings:
+      "cv11" 1,
+      "ss01" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--yl-primary-soft);
+    color: var(--yl-foreground);
+  }
+
+  :focus-visible {
+    outline-color: var(--yl-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* ---------- Documentation prose (MDX + guides) ---------- */
+  .docs-prose {
+    color: var(--yl-secondary);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .docs-prose > p,
+  .docs-prose > ul,
+  .docs-prose > ol,
+  .docs-prose > blockquote,
+  .docs-prose > h2,
+  .docs-prose > h3,
+  .docs-prose > h4,
+  .docs-prose > .docs-callout {
+    max-width: 48rem;
+  }
+
+  .docs-prose > * + * {
+    margin-top: 16px;
+  }
+
+  .docs-prose h2 {
+    margin-top: 44px;
+    margin-bottom: 14px;
+    padding-top: 28px;
+    border-top: 1px solid var(--yl-border);
+    color: var(--yl-foreground);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    scroll-margin-top: 88px;
+  }
+
+  .docs-prose h3 {
+    margin-top: 30px;
+    margin-bottom: 10px;
+    color: var(--yl-foreground);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    scroll-margin-top: 88px;
+  }
+
+  .docs-prose h4 {
+    margin-top: 24px;
+    margin-bottom: 8px;
+    color: var(--yl-foreground);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .docs-prose p {
+    margin: 0;
+  }
+
+  .docs-prose a {
+    color: var(--yl-primary);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--yl-primary) 35%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 120ms ease;
+  }
+
+  .docs-prose a:hover {
+    text-decoration-color: var(--yl-primary);
+  }
+
+  .docs-prose strong {
+    color: var(--yl-foreground);
+    font-weight: 600;
+  }
+
+  .docs-prose code {
+    padding: 2px 6px;
+    border: 1px solid var(--yl-border);
+    border-radius: var(--yl-radius-sm);
+    background-color: var(--yl-muted);
+    color: var(--yl-foreground);
+    font-family: var(--yl-font-mono);
+    font-size: 0.85em;
+    font-weight: 500;
+  }
+
+  .docs-prose pre {
+    margin: 20px 0;
+    padding: 16px 18px;
+    overflow-x: auto;
+    border: 1px solid var(--yl-border);
+    border-radius: var(--yl-radius-lg);
+    background-color: #0f0f11;
+    color: #e4e4e7;
+    font-size: 13px;
+    line-height: 1.7;
+    tab-size: 2;
+  }
+
+  .docs-prose pre code {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font-size: inherit;
+    font-weight: 400;
+    white-space: pre;
+  }
+
+  .docs-prose ul,
+  .docs-prose ol {
+    margin: 0;
+    padding-left: 22px;
+    display: grid;
+    gap: 6px;
+  }
+
+  .docs-prose ul {
+    list-style: disc;
+  }
+
+  .docs-prose ol {
+    list-style: decimal;
+  }
+
+  .docs-prose li::marker {
+    color: var(--yl-muted-foreground);
+  }
+
+  .docs-prose li > p {
+    display: inline;
+  }
+
+  .docs-prose blockquote {
+    margin: 20px 0;
+    padding: 2px 0 2px 16px;
+    border-left: 2px solid var(--yl-primary);
+    color: var(--yl-secondary);
+  }
+
+  .docs-prose hr {
+    margin: 32px 0;
+    border: 0;
+    border-top: 1px solid var(--yl-border);
+  }
+
+  .docs-prose table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .docs-prose th {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--yl-border-strong);
+    color: var(--yl-foreground);
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .docs-prose td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--yl-border);
+    vertical-align: top;
+  }
+
+  /* ---------- Code blocks ---------- */
+  .docs-code {
+    margin: 0;
+    padding: 18px 20px;
+    overflow-x: auto;
+    background-color: #0f0f11;
+    color: #e4e4e7;
+    font-family: var(--yl-font-mono);
+    font-size: 13px;
+    line-height: 1.7;
+    tab-size: 2;
+    white-space: pre;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .docs-code code {
+    font-family: inherit;
+  }
+
+  .docs-code:focus-visible {
+    outline: 2px solid var(--yl-ring);
+    outline-offset: -2px;
+  }
+
+  .docs-inline-command {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px 4px 10px;
+    border: 1px solid var(--yl-border);
+    border-radius: var(--yl-radius-md);
+    background-color: var(--yl-surface);
+    color: var(--yl-foreground);
+    font-family: var(--yl-font-mono);
+    font-size: 12px;
+  }
+
+  /* ---------- Landing page decoration ---------- */
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--yl-border) 62%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--yl-border) 62%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 0%, black 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 78% 72% at 50% 0%, black 35%, transparent 100%);
+  }
+
+  .hero-glow {
+    background: radial-gradient(
+      ellipse 55% 48% at 50% 0%,
+      color-mix(in srgb, var(--yl-primary) 13%, transparent),
+      transparent 72%
+    );
+  }
+
+  .docs-grid-fade {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--yl-border) 45%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--yl-border) 45%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 85%);
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+  }
+
+  /* ---------- Scoped component preview ---------- */
+  .docs-preview-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 32px 24px;
+    overflow: hidden;
+    background-color: var(--yl-background);
+    color: var(--yl-foreground);
+    font-family: var(--yl-font-sans);
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .docs-preview-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .docs-preview-stage[data-theme="light"] {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in srgb, var(--yl-border) 55%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 20px 20px;
+  }
+
+  .docs-preview-stage[data-theme="dark"] {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in srgb, var(--yl-border) 50%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 20px 20px;
+  }
+
+  .docs-preview-stage[data-theme="system"] {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in srgb, var(--yl-border) 55%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 20px 20px;
+  }
+
+  /* Overlays rendered through portals inside the preview stage. */
+  .docs-preview-stage .yl-toast__viewport {
+    padding: 16px;
+  }
+
+  .docs-preview-stage .yl-toast {
+    max-width: 340px;
+  }
+
+  .docs-mobile-menu [role="dialog"] {
+    max-width: 340px;
+  }
+
+  /* Subtle theme toggle / segmented controls */
+  .docs-segment {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--yl-border);
+    border-radius: var(--yl-radius-md);
+    background-color: var(--yl-muted);
+  }
+
+  .docs-segment-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--yl-radius-sm);
+    background-color: transparent;
+    color: var(--yl-muted-foreground);
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .docs-segment-button:hover {
+    color: var(--yl-foreground);
+  }
+
+  .docs-segment-button[aria-pressed="true"] {
+    background-color: var(--yl-background);
+    color: var(--yl-foreground);
+    box-shadow: var(--yl-shadow-xs);
+  }
+
+  .docs-segment-button:focus-visible {
+    outline: 2px solid var(--yl-ring);
+    outline-offset: 1px;
+  }
+
+  .docs-segment-button svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .docs-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border: 1px solid var(--yl-border);
+    border-radius: 4px;
+    background-color: var(--yl-surface);
+    color: var(--yl-muted-foreground);
+    font-family: var(--yl-font-sans);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .docs-callout {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--yl-border);
+    border-radius: var(--yl-radius-lg);
+    background-color: var(--yl-surface);
+    color: var(--yl-muted-foreground);
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  .docs-callout > svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    color: var(--yl-primary);
+  }
+
+  .docs-callout[data-tone="tip"] {
+    border-color: color-mix(in srgb, var(--yl-success) 26%, var(--yl-border));
+    background-color: var(--yl-success-soft);
+  }
+
+  .docs-callout[data-tone="tip"] > svg {
+    color: var(--yl-success);
+  }
+
+  .docs-callout[data-tone="warning"] {
+    border-color: color-mix(in srgb, var(--yl-warning) 30%, var(--yl-border));
+    background-color: var(--yl-warning-soft);
+  }
+
+  .docs-callout[data-tone="warning"] > svg {
+    color: var(--yl-warning);
+  }
+
+  .docs-callout strong {
+    color: var(--yl-foreground);
+    font-weight: 600;
+  }
+
+  .docs-callout code {
+    padding: 1px 5px;
+    border: 1px solid var(--yl-border);
+    border-radius: var(--yl-radius-sm);
+    background-color: var(--yl-background);
+    color: var(--yl-foreground);
+    font-family: var(--yl-font-mono);
+    font-size: 0.86em;
+  }
+
+  .docs-checker {
+    background-image:
+      linear-gradient(45deg, var(--yl-muted) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--yl-muted) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--yl-muted) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--yl-muted) 75%);
+    background-size: 12px 12px;
+    background-position:
+      0 0,
+      0 6px,
+      6px -6px,
+      -6px 0;
+  }
+}

@@ -1,0 +1,14 @@
+.yl-popover__content {
+  z-index: var(--yl-z-popover);
+  width: 288px;
+  max-width: calc(100vw - 24px);
+  padding: 16px;
+  border: var(--yl-border-width) solid var(--yl-border);
+  border-radius: var(--yl-radius-lg);
+  background-color: var(--yl-surface);
+  color: var(--yl-foreground);
+  font-family: var(--yl-font-sans);
+  font-size: var(--yl-text-sm-size);
+  line-height: var(--yl-text-sm-leading);
+  box-shadow: var(--yl-shadow-md);
+}

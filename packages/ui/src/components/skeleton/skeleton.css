@@ -1,0 +1,7 @@
+.yl-skeleton {
+  display: block;
+  border-radius: var(--yl-radius-md);
+  background-color: var(--yl-muted);
+  animation: yl-pulse 2s var(--yl-ease-standard) infinite;
+  pointer-events: none;
+}

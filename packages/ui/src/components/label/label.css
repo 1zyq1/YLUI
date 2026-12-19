@@ -1,0 +1,18 @@
+.yl-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--yl-space-1);
+  font-family: var(--yl-font-sans);
+  font-size: var(--yl-text-sm-size);
+  font-weight: var(--yl-font-weight-medium);
+  line-height: var(--yl-text-sm-leading);
+  letter-spacing: var(--yl-text-sm-tracking);
+  color: var(--yl-foreground);
+  user-select: none;
+}
+
+.yl-label[data-disabled="true"],
+.yl-label:has(+ :disabled) {
+  color: var(--yl-muted-foreground);
+  cursor: not-allowed;
+}

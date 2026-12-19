@@ -1,0 +1,16 @@
+.yl-tooltip {
+  z-index: var(--yl-z-tooltip);
+  max-width: 280px;
+  padding: 6px 8px;
+  border-radius: var(--yl-radius-md);
+  background-color: var(--yl-foreground);
+  color: var(--yl-background);
+  font-family: var(--yl-font-sans);
+  font-size: var(--yl-text-xs-size);
+  font-weight: var(--yl-font-weight-medium);
+  line-height: 1.35;
+  letter-spacing: var(--yl-text-xs-tracking);
+  text-wrap: balance;
+  box-shadow: var(--yl-shadow-md);
+  animation-duration: var(--yl-duration-fast);
+}

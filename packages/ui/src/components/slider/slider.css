@@ -1,0 +1,100 @@
+.yl-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 20px;
+  touch-action: none;
+  user-select: none;
+}
+
+.yl-slider[data-orientation="vertical"] {
+  flex-direction: column;
+  width: 20px;
+  height: 160px;
+}
+
+.yl-slider[data-disabled] {
+  opacity: var(--yl-opacity-disabled);
+}
+
+.yl-slider__track {
+  position: relative;
+  flex-grow: 1;
+  height: 4px;
+  border-radius: var(--yl-radius-full);
+  background-color: var(--yl-muted);
+  overflow: hidden;
+}
+
+.yl-slider[data-orientation="vertical"] .yl-slider__track {
+  width: 4px;
+  height: auto;
+}
+
+.yl-slider--sm .yl-slider__track {
+  height: 3px;
+}
+
+.yl-slider--sm[data-orientation="vertical"] .yl-slider__track {
+  width: 3px;
+  height: auto;
+}
+
+.yl-slider__range {
+  position: absolute;
+  border-radius: var(--yl-radius-full);
+  background-color: var(--yl-primary);
+}
+
+.yl-slider[data-orientation="horizontal"] .yl-slider__range {
+  height: 100%;
+}
+
+.yl-slider[data-orientation="vertical"] .yl-slider__range {
+  width: 100%;
+}
+
+.yl-slider__thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--yl-primary);
+  border-radius: var(--yl-radius-full);
+  background-color: var(--yl-background);
+  box-shadow: var(--yl-shadow-sm);
+  cursor: grab;
+  outline: none;
+  transition:
+    box-shadow var(--yl-duration-fast) var(--yl-ease-standard),
+    transform var(--yl-duration-fast) var(--yl-ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.yl-slider--sm .yl-slider__thumb {
+  width: 12px;
+  height: 12px;
+  border-width: 1px;
+}
+
+.yl-slider__thumb:hover {
+  box-shadow:
+    var(--yl-shadow-sm),
+    0 0 0 3px var(--yl-primary-soft);
+}
+
+.yl-slider__thumb:focus-visible {
+  box-shadow:
+    var(--yl-shadow-sm),
+    0 0 0 3px var(--yl-primary-soft),
+    0 0 0 1px var(--yl-primary);
+}
+
+.yl-slider__thumb:active {
+  cursor: grabbing;
+  transform: scale(1.06);
+}
+
+.yl-slider[data-disabled] .yl-slider__thumb {
+  cursor: not-allowed;
+}

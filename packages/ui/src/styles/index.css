@@ -1,0 +1,36 @@
+@import "./base.css";
+
+@import "../components/button/button.css";
+@import "../components/input/input.css";
+@import "../components/textarea/textarea.css";
+@import "../components/label/label.css";
+@import "../components/checkbox/checkbox.css";
+@import "../components/switch/switch.css";
+@import "../components/radio-group/radio-group.css";
+@import "../components/badge/badge.css";
+@import "../components/avatar/avatar.css";
+@import "../components/separator/separator.css";
+@import "../components/skeleton/skeleton.css";
+@import "../components/card/card.css";
+
+@import "../components/dialog/dialog.css";
+@import "../components/alert-dialog/alert-dialog.css";
+@import "../components/dropdown-menu/dropdown-menu.css";
+@import "../components/select/select.css";
+@import "../components/popover/popover.css";
+@import "../components/tooltip/tooltip.css";
+@import "../components/tabs/tabs.css";
+@import "../components/toast/toast.css";
+@import "../components/accordion/accordion.css";
+@import "../components/command/command.css";
+
+@import "../components/data-table/data-table.css";
+@import "../components/calendar/calendar.css";
+@import "../components/date-picker/date-picker.css";
+@import "../components/combobox/combobox.css";
+@import "../components/pagination/pagination.css";
+@import "../components/context-menu/context-menu.css";
+@import "../components/navigation-menu/navigation-menu.css";
+@import "../components/slider/slider.css";
+@import "../components/progress/progress.css";
+@import "../components/scroll-area/scroll-area.css";

@@ -1,0 +1,220 @@
+.yl-data-table {
+  width: 100%;
+  overflow: hidden;
+  border: var(--yl-border-width) solid var(--yl-border);
+  border-radius: var(--yl-radius-lg);
+  background-color: var(--yl-surface);
+  color: var(--yl-foreground);
+  font-family: var(--yl-font-sans);
+  box-shadow: var(--yl-shadow-xs);
+}
+
+.yl-data-table__scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.yl-data-table__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--yl-text-sm-size);
+  line-height: 1.45;
+  text-align: left;
+}
+
+.yl-data-table__caption {
+  caption-side: top;
+  padding: 10px 14px;
+  border-bottom: var(--yl-border-width) solid var(--yl-border);
+  color: var(--yl-muted-foreground);
+  font-size: var(--yl-text-xs-size);
+  text-align: left;
+}
+
+.yl-data-table__head-cell {
+  height: 40px;
+  padding: 0 14px;
+  border-bottom: var(--yl-border-width) solid var(--yl-border);
+  background-color: color-mix(in srgb, var(--yl-muted) 45%, var(--yl-surface));
+  color: var(--yl-muted-foreground);
+  font-size: var(--yl-text-xs-size);
+  font-weight: var(--yl-font-weight-medium);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.yl-data-table--sticky .yl-data-table__head-cell,
+.yl-data-table--sticky thead .yl-data-table__select-cell {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.yl-data-table__select-cell {
+  width: 44px;
+  padding: 0 4px 0 14px;
+  border-bottom: var(--yl-border-width) solid var(--yl-border);
+  background-color: var(--yl-surface);
+  vertical-align: middle;
+}
+
+.yl-data-table thead .yl-data-table__select-cell {
+  background-color: color-mix(in srgb, var(--yl-muted) 45%, var(--yl-surface));
+  border-bottom-color: var(--yl-border);
+}
+
+.yl-data-table__select-cell .yl-checkbox {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.yl-data-table__cell {
+  padding: 10px 14px;
+  border-bottom: var(--yl-border-width) solid var(--yl-border);
+  color: var(--yl-foreground);
+  vertical-align: middle;
+}
+
+.yl-data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.yl-data-table__cell--center {
+  text-align: center;
+}
+
+.yl-data-table__cell--right {
+  text-align: right;
+}
+
+.yl-data-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: -2px -4px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: var(--yl-radius-sm);
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--yl-duration-fast) var(--yl-ease-standard),
+    color var(--yl-duration-fast) var(--yl-ease-standard);
+}
+
+.yl-data-table__sort:hover:not(:disabled) {
+  background-color: var(--yl-muted);
+  color: var(--yl-foreground);
+}
+
+.yl-data-table__sort:focus-visible {
+  outline: 2px solid var(--yl-ring);
+  outline-offset: 2px;
+}
+
+.yl-data-table__sort:disabled {
+  cursor: default;
+  opacity: var(--yl-opacity-disabled);
+}
+
+.yl-data-table__sort[data-sorted] {
+  color: var(--yl-foreground);
+}
+
+.yl-data-table__sort-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.yl-data-table__sort[data-sorted] .yl-data-table__sort-icon {
+  color: var(--yl-primary);
+}
+
+.yl-data-table__row .yl-data-table__cell,
+.yl-data-table__row .yl-data-table__select-cell {
+  transition: background-color var(--yl-duration-fast) var(--yl-ease-standard);
+}
+
+.yl-data-table__row:hover td {
+  background-color: color-mix(in srgb, var(--yl-muted) 45%, var(--yl-surface));
+}
+
+.yl-data-table__row[data-selected] td {
+  background-color: var(--yl-primary-subtle);
+}
+
+.yl-data-table__row[data-selected]:hover td {
+  background-color: color-mix(in srgb, var(--yl-primary) 9%, var(--yl-surface));
+}
+
+.yl-data-table__empty-cell {
+  padding: 0;
+  border-bottom: 0;
+}
+
+.yl-data-table__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 132px;
+  padding: 24px;
+  color: var(--yl-muted-foreground);
+  font-size: var(--yl-text-sm-size);
+  text-align: center;
+}
+
+.yl-data-table__skeleton {
+  height: 12px;
+  border-radius: var(--yl-radius-sm);
+}
+
+.yl-data-table__skeleton--box {
+  width: 16px;
+  height: 16px;
+}
+
+.yl-data-table__row--loading:hover td {
+  background-color: transparent;
+}
+
+.yl-data-table__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-top: var(--yl-border-width) solid var(--yl-border);
+  background-color: var(--yl-surface);
+}
+
+.yl-data-table__summary,
+.yl-data-table__range {
+  color: var(--yl-muted-foreground);
+  font-size: var(--yl-text-xs-size);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.yl-data-table__footer-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.yl-data-table__footer-end .yl-pagination {
+  width: auto;
+  overflow: visible;
+}
+
+.yl-data-table__footer-end .yl-pagination__button {
+  min-width: 28px;
+  height: 28px;
+}

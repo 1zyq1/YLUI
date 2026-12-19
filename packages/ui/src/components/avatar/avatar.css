@@ -1,0 +1,60 @@
+.yl-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border: var(--yl-border-width) solid var(--yl-border);
+  border-radius: var(--yl-radius-full);
+  background-color: var(--yl-muted);
+  color: var(--yl-muted-foreground);
+  font-family: var(--yl-font-sans);
+  font-size: var(--yl-text-xs-size);
+  font-weight: var(--yl-font-weight-medium);
+  line-height: 1;
+  user-select: none;
+  vertical-align: middle;
+}
+
+.yl-avatar--sm {
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+}
+
+.yl-avatar--md {
+  width: 32px;
+  height: 32px;
+}
+
+.yl-avatar--lg {
+  width: 40px;
+  height: 40px;
+  font-size: var(--yl-text-sm-size);
+}
+
+.yl-avatar--xl {
+  width: 48px;
+  height: 48px;
+  font-size: var(--yl-text-md-size);
+}
+
+.yl-avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.yl-avatar__fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background-color: var(--yl-muted);
+  color: var(--yl-muted-foreground);
+}

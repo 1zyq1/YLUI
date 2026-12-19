@@ -1,0 +1,17 @@
+.yl-separator {
+  flex-shrink: 0;
+  border: 0;
+  background-color: var(--yl-border);
+}
+
+.yl-separator[data-orientation="horizontal"] {
+  width: 100%;
+  height: var(--yl-border-width);
+}
+
+.yl-separator[data-orientation="vertical"] {
+  width: var(--yl-border-width);
+  height: 100%;
+  min-height: 16px;
+  align-self: stretch;
+}

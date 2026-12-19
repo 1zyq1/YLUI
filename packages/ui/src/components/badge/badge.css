@@ -1,0 +1,71 @@
+.yl-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--yl-space-1);
+  flex-shrink: 0;
+  width: fit-content;
+  height: 22px;
+  padding: 0 8px;
+  border: var(--yl-border-width) solid transparent;
+  border-radius: var(--yl-radius-full);
+  font-family: var(--yl-font-sans);
+  font-size: var(--yl-text-xs-size);
+  font-weight: var(--yl-font-weight-medium);
+  line-height: 1;
+  letter-spacing: var(--yl-text-xs-tracking);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.yl-badge--sm {
+  height: 20px;
+  padding: 0 6px;
+  font-size: 11px;
+}
+
+.yl-badge--md {
+  height: 22px;
+}
+
+.yl-badge--secondary {
+  background-color: var(--yl-muted);
+  border-color: var(--yl-border);
+  color: var(--yl-foreground);
+}
+
+.yl-badge--primary {
+  background-color: var(--yl-primary-soft);
+  border-color: var(--yl-primary-border);
+  color: var(--yl-primary);
+}
+
+.yl-badge--outline {
+  background-color: transparent;
+  border-color: var(--yl-border-strong);
+  color: var(--yl-foreground);
+}
+
+.yl-badge--destructive {
+  background-color: var(--yl-destructive-soft);
+  border-color: var(--yl-destructive-border);
+  color: var(--yl-destructive);
+}
+
+.yl-badge--success {
+  background-color: var(--yl-success-soft);
+  border-color: color-mix(in srgb, var(--yl-success) 26%, var(--yl-border));
+  color: color-mix(in srgb, var(--yl-success) 82%, var(--yl-foreground));
+}
+
+.yl-badge--warning {
+  background-color: var(--yl-warning-soft);
+  border-color: color-mix(in srgb, var(--yl-warning) 28%, var(--yl-border));
+  color: color-mix(in srgb, var(--yl-warning) 78%, var(--yl-foreground));
+}
+
+.yl-badge--info {
+  background-color: var(--yl-info-soft);
+  border-color: color-mix(in srgb, var(--yl-info) 26%, var(--yl-border));
+  color: color-mix(in srgb, var(--yl-info) 82%, var(--yl-foreground));
+}

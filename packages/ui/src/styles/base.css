@@ -1,0 +1,196 @@
+/* Shared primitives used across YLUI components. */
+
+.yl-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.yl-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--yl-z-overlay);
+  background-color: var(--yl-overlay);
+  animation: yl-fade-in var(--yl-duration-normal) var(--yl-ease-out);
+}
+
+.yl-overlay[data-state="closed"] {
+  animation: yl-fade-out var(--yl-duration-fast) var(--yl-ease-in);
+}
+
+.yl-floating {
+  transform-origin: var(--yl-floating-origin, center);
+  animation: yl-pop-in var(--yl-duration-fast) var(--yl-ease-out);
+  outline: none;
+}
+
+.yl-floating[data-state="closed"] {
+  animation: yl-pop-out var(--yl-duration-fast) var(--yl-ease-in);
+}
+
+.yl-floating[data-side="top"] {
+  --yl-floating-origin: bottom;
+}
+
+.yl-floating[data-side="bottom"] {
+  --yl-floating-origin: top;
+}
+
+.yl-floating[data-side="left"] {
+  --yl-floating-origin: right;
+}
+
+.yl-floating[data-side="right"] {
+  --yl-floating-origin: left;
+}
+
+@keyframes yl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes yl-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes yl-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes yl-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes yl-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes yl-pop-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes yl-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes yl-dialog-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+}
+
+@keyframes yl-accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes yl-accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes yl-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(100% + 16px));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes yl-toast-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(100% + 16px));
+  }
+}
+
+@keyframes yl-toast-swipe-out {
+  from {
+    transform: translateX(var(--radix-toast-swipe-end-x));
+  }
+  to {
+    transform: translateX(calc(100% + 16px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="yl-"],
+  [class*=" yl-"],
+  [class^="yl-"]::before,
+  [class^="yl-"]::after,
+  [class*=" yl-"]::before,
+  [class*=" yl-"]::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

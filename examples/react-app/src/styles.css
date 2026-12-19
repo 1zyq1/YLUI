@@ -1,0 +1,141 @@
+:root {
+  --yl-font-sans:
+    "Geist", "Geist Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--yl-background);
+  color: var(--yl-foreground);
+  font-family: var(--yl-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.vite-shell {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 72px;
+}
+
+.vite-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.vite-brand-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.vite-brand-meta {
+  margin: 2px 0 0;
+  color: var(--yl-muted-foreground);
+  font-size: 12px;
+}
+
+.vite-hero {
+  margin-bottom: 28px;
+}
+
+.vite-hero h1 {
+  margin: 14px 0 0;
+  max-width: 700px;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.vite-hero p {
+  margin: 12px 0 0;
+  max-width: 600px;
+  color: var(--yl-muted-foreground);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.vite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.vite-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.vite-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.vite-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vite-field {
+  display: grid;
+  gap: 6px;
+}
+
+.vite-muted {
+  margin: 0;
+  color: var(--yl-muted-foreground);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.vite-strong {
+  color: var(--yl-foreground);
+  font-weight: 500;
+}
+
+.vite-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.vite-checklist {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vite-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--yl-muted-foreground);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.vite-checklist svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--yl-success);
+}

@@ -1,0 +1,139 @@
+.yl-command {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: var(--yl-border-width) solid var(--yl-border);
+  border-radius: var(--yl-radius-lg);
+  background-color: var(--yl-surface);
+  color: var(--yl-foreground);
+  font-family: var(--yl-font-sans);
+  box-shadow: var(--yl-shadow-xs);
+}
+
+.yl-command__input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--yl-space-2);
+  height: 44px;
+  padding: 0 14px;
+  border-bottom: var(--yl-border-width) solid var(--yl-border);
+  flex-shrink: 0;
+}
+
+.yl-command__search-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--yl-muted-foreground);
+}
+
+.yl-command__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background-color: transparent;
+  color: var(--yl-foreground);
+  font-family: inherit;
+  font-size: var(--yl-text-md-size);
+  line-height: 1.4;
+  outline: none;
+}
+
+.yl-command__input::placeholder {
+  color: var(--yl-muted-foreground);
+  opacity: 1;
+}
+
+.yl-command__list {
+  max-height: 320px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 4px;
+  scroll-padding-block: 4px;
+}
+
+.yl-command__list:empty {
+  display: none;
+}
+
+.yl-command__empty {
+  padding: 24px 12px;
+  color: var(--yl-muted-foreground);
+  font-size: var(--yl-text-sm-size);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.yl-command__group {
+  padding: 2px 0;
+}
+
+.yl-command__group [cmdk-group-heading] {
+  padding: 6px 8px 4px;
+  color: var(--yl-muted-foreground);
+  font-size: var(--yl-text-xs-size);
+  font-weight: var(--yl-font-weight-medium);
+  line-height: 1.3;
+}
+
+.yl-command__item {
+  display: flex;
+  align-items: center;
+  gap: var(--yl-space-2);
+  min-height: 34px;
+  padding: 6px 8px;
+  border-radius: var(--yl-radius-sm);
+  color: var(--yl-foreground);
+  font-size: var(--yl-text-sm-size);
+  line-height: 1.35;
+  cursor: default;
+  user-select: none;
+  outline: none;
+  transition: background-color var(--yl-duration-fast) var(--yl-ease-standard);
+}
+
+.yl-command__item[data-selected="true"] {
+  background-color: var(--yl-muted);
+}
+
+.yl-command__item[data-disabled="true"] {
+  opacity: var(--yl-opacity-disabled);
+  pointer-events: none;
+}
+
+.yl-command__item > svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--yl-muted-foreground);
+}
+
+.yl-command__group [cmdk-group-items] {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.yl-command__separator {
+  height: var(--yl-border-width);
+  margin: 4px -4px;
+  background-color: var(--yl-border);
+}
+
+.yl-command__shortcut {
+  margin-left: auto;
+  padding-left: var(--yl-space-4);
+  color: var(--yl-muted-foreground);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.yl-command__loading {
+  padding: 12px;
+  color: var(--yl-muted-foreground);
+  font-size: var(--yl-text-sm-size);
+  text-align: center;
+}

@@ -1,0 +1,108 @@
+:root {
+  --yl-font-sans:
+    var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --yl-font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--yl-background);
+  color: var(--yl-foreground);
+  font-family: var(--yl-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.example-shell {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px 72px;
+}
+
+.example-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.example-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.example-subtitle {
+  margin: 2px 0 0;
+  color: var(--yl-muted-foreground);
+  font-size: 13px;
+}
+
+.example-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: start;
+}
+
+.example-hero {
+  margin-bottom: 24px;
+}
+
+.example-hero h1 {
+  margin: 0;
+  max-width: 720px;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.example-hero p {
+  margin: 12px 0 0;
+  max-width: 620px;
+  color: var(--yl-muted-foreground);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.example-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.example-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.example-muted {
+  margin: 0;
+  color: var(--yl-muted-foreground);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.example-field {
+  display: grid;
+  gap: 6px;
+}
+
+.example-banner {
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--yl-success) 28%, var(--yl-border));
+  border-radius: var(--yl-radius-md);
+  background: var(--yl-success-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}

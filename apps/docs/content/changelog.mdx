@@ -1,0 +1,54 @@
+## v0.1.0 — Initial public release
+
+**January 2026 · Latest**
+
+YLUI 0.1.0 is the first public release: a complete React 19 component library with 32 components, a theme system built on semantic CSS variables, compiled standalone styles and a documentation site powered by YLUI itself.
+
+### Highlights
+
+- **32 production-ready components** across three delivery phases, each with TypeScript types, tests, documentation and accessibility notes.
+- **Light, dark and system themes** driven by `data-theme` on any element, with a pre-paint `ThemeScript` that prevents flashing and a `ThemeProvider` that persists preferences and syncs across tabs.
+- **Compiled, standalone CSS** exported as `ylui/styles.css`. Consumers do not need Tailwind CSS; existing Tailwind projects can override component styles through cascade layers.
+- **React Server Components support** — static components such as `Card`, `Badge`, `Input`, `Skeleton` and `Pagination` render on the server, while interactive modules declare their own `"use client"` boundaries.
+- **Tree-shakeable ESM package** with complete declarations, React as a peer dependency and a small, purposeful runtime dependency set.
+
+### Components
+
+#### Phase P0 — Foundations and forms
+
+`Button`, `Input`, `Textarea`, `Label`, `Checkbox`, `Switch`, `RadioGroup`, `Badge`, `Avatar`, `Separator`, `Skeleton` and `Card`.
+
+#### Phase P1 — Overlays, navigation and feedback
+
+`Dialog`, `AlertDialog`, `DropdownMenu`, `Select`, `Popover`, `Tooltip`, `Tabs`, `Toast`, `Accordion` and `Command`.
+
+#### Phase P2 — Data and advanced controls
+
+`DataTable`, `DatePicker`, `Calendar`, `Combobox`, `Pagination`, `ContextMenu`, `NavigationMenu`, `Slider`, `Progress` and `ScrollArea`.
+
+### Theme system
+
+- Semantic color tokens for both themes: background, surface, foreground, muted, border, secondary, primary, destructive, success, warning and info.
+- Derived tints, borders, hover states and focus rings computed at runtime with `color-mix()`, so custom accents stay consistent everywhere.
+- `createThemeCSS()` helper and six contrast-checked accent presets: violet, blue, emerald, amber, rose and neutral.
+- Scoped themes for subtrees and `PortalContainerProvider` so overlays inherit the theme of their preview container.
+- Custom base radius, fonts, spacing, shadows, motion and z-index layers through CSS variables.
+
+### Hooks and utilities
+
+- `useTheme`, `useToast`, `useMediaQuery`, `useCopyToClipboard` and `useControllableState`.
+- `cn()` class merger built on `clsx` and `tailwind-merge`.
+- `getPaginationItems()` for building custom pagers with the same range logic as `Pagination`.
+
+### Tooling and documentation
+
+- Vitest and React Testing Library suites covering rendering, props, interactions, disabled states, edge cases and themes for every component.
+- Playwright end-to-end tests for the documentation site, including theme switching and live component previews.
+- Next.js App Router and Vite integration examples.
+- Changesets configured for versioning and npm publishing.
+
+### Known notes
+
+- Dates use the browser's local time zone.
+- `Input`'s `size` prop replaces the native numeric size attribute with `"sm" | "md" | "lg"`.
+- Modern browsers with `light-dark()` support are required for custom themes created with `createThemeCSS()`.

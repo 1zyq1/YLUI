@@ -1,0 +1,34 @@
+.yl-progress {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--yl-radius-full);
+  background-color: var(--yl-muted);
+}
+
+.yl-progress--sm {
+  height: 4px;
+}
+
+.yl-progress__indicator {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--yl-primary);
+  transition: transform var(--yl-duration-slow) var(--yl-ease-out);
+}
+
+.yl-progress[data-state="indeterminate"] .yl-progress__indicator {
+  width: 40%;
+  animation: yl-progress-indeterminate 1.4s var(--yl-ease-standard) infinite;
+}
+
+@keyframes yl-progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}

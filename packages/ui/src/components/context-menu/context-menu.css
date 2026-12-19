@@ -1,0 +1,4 @@
+.yl-context-menu__content {
+  z-index: var(--yl-z-dropdown);
+  min-width: 192px;
+}
