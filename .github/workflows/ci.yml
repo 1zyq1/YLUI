@@ -46,7 +46,7 @@ jobs:
         run: pnpm test
 
       - name: Build packages, docs and examples
-        run: pnpm build
+        run: pnpm run build:all
 
       - name: Verify packed npm package
         run: pnpm verify:package

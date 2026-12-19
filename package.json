@@ -8,21 +8,27 @@
   "engines": {
     "node": ">=20.9.0"
   },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "examples/*"
+  ],
   "scripts": {
-    "build": "pnpm build:packages && pnpm --filter ylui-docs build && pnpm --filter ylui-example-next build && pnpm --filter ylui-example-react build",
-    "build:packages": "pnpm --filter \"./packages/*\" --workspace-concurrency=1 run build",
-    "build:docs": "pnpm --filter ylui-docs build",
-    "dev": "pnpm --filter ylui-docs dev",
+    "build": "npm run build:packages && npm run build:docs",
+    "build:packages": "npm run build -w @ylui/themes && npm run build -w @ylui/tokens && npm run build -w ylui",
+    "build:docs": "npm run build -w ylui-docs",
+    "build:all": "npm run build && npm run build -w ylui-example-next && npm run build -w ylui-example-react",
+    "dev": "npm run dev -w ylui-docs",
     "lint": "eslint .",
-    "typecheck": "pnpm -r --if-present run typecheck",
-    "test": "pnpm --filter ylui test",
-    "test:watch": "pnpm --filter ylui test:watch",
-    "test:e2e": "pnpm --filter ylui-docs test:e2e",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test -w ylui",
+    "test:watch": "npm run test:watch -w ylui",
+    "test:e2e": "npm run test:e2e -w ylui-docs",
     "verify:package": "node scripts/verify-package.mjs",
-    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm verify:package",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run build:all && npm run verify:package",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "pnpm build:packages && changeset publish"
+    "release": "npm run build:packages && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",

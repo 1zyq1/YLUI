@@ -3,6 +3,11 @@ packages:
   - "packages/*"
   - "examples/*"
 
+# Link local workspace packages by matching version, so both pnpm and the
+# `workspaces` field in package.json (used by npm-based builders) resolve
+# internal dependencies the same way.
+linkWorkspacePackages: true
+
 onlyBuiltDependencies:
   - "@tailwindcss/oxide"
   - esbuild

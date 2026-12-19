@@ -66,7 +66,7 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       ylui:
-        specifier: workspace:*
+        specifier: 0.1.0
         version: link:../../packages/ui
     devDependencies:
       '@playwright/test':
@@ -109,7 +109,7 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       ylui:
-        specifier: workspace:*
+        specifier: 0.1.0
         version: link:../../packages/ui
     devDependencies:
       '@types/node':
@@ -137,7 +137,7 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       ylui:
-        specifier: workspace:*
+        specifier: 0.1.0
         version: link:../../packages/ui
     devDependencies:
       '@types/react':
@@ -213,10 +213,10 @@ importers:
         specifier: ^19.2.0
         version: 19.3.0(@types/react@19.3.4)
       '@ylui/themes':
-        specifier: workspace:*
+        specifier: 0.1.0
         version: link:../themes
       '@ylui/tokens':
-        specifier: workspace:*
+        specifier: 0.1.0
         version: link:../tokens
       esbuild:
         specifier: ^0.28.0

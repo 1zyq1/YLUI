@@ -21,7 +21,7 @@
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "ylui": "workspace:*"
+    "ylui": "0.1.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

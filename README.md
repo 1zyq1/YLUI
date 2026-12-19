@@ -80,27 +80,30 @@ ylui/
 
 ## Development
 
-Requirements: Node.js ≥ 20.9 and pnpm 10.
+Requirements: Node.js ≥ 20.9 and npm 10+ or pnpm 10.
+
+The repository declares both `workspaces` (npm) and `pnpm-workspace.yaml` (pnpm), and internal dependencies use matching versions that link locally in either package manager. Builds work with both npm-based and pnpm-based hosts:
 
 ```bash
-pnpm install
-pnpm build:packages   # tokens → themes → ylui
-pnpm dev              # docs at http://localhost:3000
+npm install           # or: pnpm install
+npm run build:packages   # tokens → themes → ylui
+npm run dev              # docs at http://localhost:3000
 ```
 
-Common scripts:
+Common scripts (run with `npm run <script>` or `pnpm <script>`):
 
 | Command | Description |
 | --- | --- |
-| `pnpm build` | Build packages, docs site and both examples |
-| `pnpm build:packages` | Build tokens, themes and the `ylui` package |
-| `pnpm dev` | Start the docs site in development mode |
-| `pnpm lint` | Run ESLint across the monorepo |
-| `pnpm typecheck` | Run TypeScript checks in every workspace |
-| `pnpm test` | Run Vitest unit tests for `ylui` |
-| `pnpm test:e2e` | Run Playwright tests against the docs site |
-| `pnpm verify:package` | Pack `ylui`, `npm install` it in a clean project, SSR-render, check CSS and tree-shaking |
-| `pnpm verify` | Lint → typecheck → unit tests → builds → package verification |
+| `build` | Build packages and the docs site |
+| `build:all` | Build packages, docs site and both examples |
+| `build:packages` | Build tokens, themes and the `ylui` package |
+| `dev` | Start the docs site in development mode |
+| `lint` | Run ESLint across the monorepo |
+| `typecheck` | Run TypeScript checks in every workspace |
+| `test` | Run Vitest unit tests for `ylui` |
+| `test:e2e` | Run Playwright tests against the docs site |
+| `verify:package` | Pack `ylui`, `npm install` it in a clean project, SSR-render, check CSS and tree-shaking |
+| `verify` | Lint → typecheck → unit tests → builds → package verification |
 
 Before the first end-to-end run, install Playwright's Chromium binary:
 
@@ -110,7 +113,7 @@ pnpm --filter ylui-docs exec playwright install chromium
 
 On a machine that already has Chrome installed, `PLAYWRIGHT_CHANNEL=chrome` lets Playwright use it without downloading a browser.
 
-> `pnpm verify:package` requires network access the first time because it performs a real `npm install` of the packed tarball and its dependencies.
+> `verify:package` requires network access the first time because it performs a real `npm install` of the packed tarball and its dependencies.
 
 ## Theming in 30 seconds
 
