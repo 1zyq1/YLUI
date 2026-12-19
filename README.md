@@ -38,18 +38,16 @@ export function Example() {
 }
 ```
 
-See the [installation guide](apps/docs/app/docs/installation/page.tsx) and the live documentation site for theming, hooks and every component.
+See the [installation guide](app/docs/installation/page.tsx) and the live documentation site for theming, hooks and every component.
 
 ## Repository structure
 
 ```text
 ylui/
-├── apps/
-│   └── docs/                  # Official Next.js documentation site (MDX enabled)
-│       ├── app/               # Routes: landing, guides, components, hooks, changelog (EN + /zh)
-│       ├── components/        # Docs UI, previews and demos
-│       ├── content/           # MDX content (changelog)
-│       └── e2e/               # Playwright end-to-end tests
+├── app/                       # Next.js docs routes: landing, guides, components, hooks, changelog (EN + /zh)
+├── components/                # Docs UI, previews and demos
+├── content/                   # MDX content (changelog)
+├── e2e/                       # Playwright end-to-end tests
 ├── packages/
 │   ├── ui/                    # The published "ylui" npm package
 │   │   └── src/
@@ -108,7 +106,7 @@ Common scripts (run with `npm run <script>` or `pnpm <script>`):
 Before the first end-to-end run, install Playwright's Chromium binary:
 
 ```bash
-pnpm --filter ylui-docs exec playwright install chromium
+pnpm exec playwright install chromium
 ```
 
 On a machine that already has Chrome installed, `PLAYWRIGHT_CHANNEL=chrome` lets Playwright use it without downloading a browser.

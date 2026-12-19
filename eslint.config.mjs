@@ -47,7 +47,14 @@ export default tseslint.config(
     },
   },
   {
-    files: ["apps/docs/**/*.{ts,tsx}", "examples/next-app/**/*.{ts,tsx}"],
+    files: [
+      "*.{ts,tsx}",
+      "app/**/*.{ts,tsx}",
+      "components/**/*.{ts,tsx}",
+      "lib/**/*.{ts,tsx}",
+      "e2e/**/*.{ts,tsx}",
+      "examples/next-app/**/*.{ts,tsx}",
+    ],
     plugins: {
       "@next/next": nextPlugin,
     },

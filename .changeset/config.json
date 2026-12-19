@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@ylui/tokens", "@ylui/themes", "@ylui/config", "ylui-docs"]
+  "ignore": ["@ylui/tokens", "@ylui/themes", "@ylui/config"]
 }
