@@ -4,16 +4,24 @@ import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "rea
 import { Check, Code2, Copy, Eye, Monitor, Moon, Sun } from "lucide-react";
 import { Button, PortalContainerProvider, cn, useCopyToClipboard } from "ylui";
 
+import { getDictionary } from "@/lib/i18n/config";
+import { useDocsLocale } from "@/lib/i18n/use-docs-locale";
 import { CodeBlock } from "./code-block";
 
 type PreviewTheme = "light" | "dark" | "system";
 type ViewMode = "preview" | "code";
 
-const previewThemes: { value: PreviewTheme; label: string; icon: typeof Sun }[] = [
-  { value: "light", label: "Light preview", icon: Sun },
-  { value: "dark", label: "Dark preview", icon: Moon },
-  { value: "system", label: "System preview", icon: Monitor },
+const previewThemes: { value: PreviewTheme; icon: typeof Sun }[] = [
+  { value: "light", icon: Sun },
+  { value: "dark", icon: Moon },
+  { value: "system", icon: Monitor },
 ];
+
+function previewThemeLabel(theme: PreviewTheme, t: ReturnType<typeof getDictionary>): string {
+  if (theme === "light") return t.common.lightPreview;
+  if (theme === "dark") return t.common.darkPreview;
+  return t.common.systemPreview;
+}
 
 export interface ComponentPreviewProps {
   /** Complete, copyable source code for the example. */
@@ -40,6 +48,7 @@ export function ComponentPreview({
   className,
 }: ComponentPreviewProps) {
   const id = useId();
+  const t = getDictionary(useDocsLocale());
   const tabListRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<ViewMode>("preview");
   const [previewTheme, setPreviewTheme] = useState<PreviewTheme>("light");
@@ -81,7 +90,7 @@ export function ComponentPreview({
         <div
           ref={tabListRef}
           role="tablist"
-          aria-label="Preview mode"
+          aria-label={t.common.previewMode}
           onKeyDown={handleTabListKeyDown}
           className="inline-flex items-center gap-0.5 rounded-[6px] border border-border bg-muted p-0.5"
         >
@@ -97,7 +106,7 @@ export function ComponentPreview({
             className={tabClass(view === "preview")}
           >
             <Eye className="size-3.5" aria-hidden="true" />
-            Preview
+            {t.common.preview}
           </button>
           <button
             type="button"
@@ -111,23 +120,24 @@ export function ComponentPreview({
             className={tabClass(view === "code")}
           >
             <Code2 className="size-3.5" aria-hidden="true" />
-            Code
+            {t.common.code}
           </button>
         </div>
 
         <div className="flex items-center gap-2">
           {view === "preview" ? (
-            <div className="docs-segment" role="group" aria-label="Preview theme">
+            <div className="docs-segment" role="group" aria-label={t.common.previewTheme}>
               {previewThemes.map((option) => {
                 const Icon = option.icon;
+                const label = previewThemeLabel(option.value, t);
                 return (
                   <button
                     key={option.value}
                     type="button"
                     className="docs-segment-button"
-                    aria-label={option.label}
+                    aria-label={label}
                     aria-pressed={previewTheme === option.value}
-                    title={option.label}
+                    title={label}
                     onClick={() => setPreviewTheme(option.value)}
                   >
                     <Icon aria-hidden="true" />
@@ -139,8 +149,8 @@ export function ComponentPreview({
           <Button
             variant="ghost"
             size="icon-sm"
-            aria-label={copied ? "Copied" : "Copy code"}
-            title={copied ? "Copied" : "Copy code"}
+            aria-label={copied ? t.common.copied : t.common.copyCode}
+            title={copied ? t.common.copied : t.common.copyCode}
             onClick={() => void copy(normalizedCode)}
           >
             {copied ? (

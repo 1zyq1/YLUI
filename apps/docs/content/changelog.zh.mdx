@@ -1,0 +1,55 @@
+## v0.1.0 — 首个公开版本
+
+**2026 年 1 月 · 最新版本**
+
+YLUI 0.1.0 是首个公开版本：包含 32 个 React 19 组件、基于语义化 CSS 变量的主题系统、独立编译的样式表，以及由 YLUI 自身构建的官方文档站。
+
+### 亮点
+
+- **32 个可用于生产环境的组件**，按三个阶段交付，每个组件都包含 TypeScript 类型、测试、文档与无障碍说明。
+- **浅色、深色与跟随系统主题**：由任意元素上的 `data-theme` 驱动，首屏前执行的 `ThemeScript` 可避免主题闪烁，`ThemeProvider` 负责持久化并跨标签页同步偏好。
+- **独立编译的 CSS**：以 `ylui/styles.css` 导出，使用方无需安装 Tailwind CSS；已有的 Tailwind 项目也可以通过级联层轻松覆盖组件样式。
+- **支持 React 服务端组件**：`Card`、`Badge`、`Input`、`Skeleton`、`Pagination` 等静态组件可直接在服务端渲染，交互模块则各自声明 `"use client"` 边界。
+- **可 Tree Shaking 的 ESM 包**：附带完整类型声明，React 作为 peer dependency，运行时依赖精简而有针对性。
+
+### 组件
+
+#### 第一阶段 P0 — 基础与表单
+
+`Button`、`Input`、`Textarea`、`Label`、`Checkbox`、`Switch`、`RadioGroup`、`Badge`、`Avatar`、`Separator`、`Skeleton`、`Card`。
+
+#### 第二阶段 P1 — 浮层、导航与反馈
+
+`Dialog`、`AlertDialog`、`DropdownMenu`、`Select`、`Popover`、`Tooltip`、`Tabs`、`Toast`、`Accordion`、`Command`。
+
+#### 第三阶段 P2 — 数据与高级控件
+
+`DataTable`、`DatePicker`、`Calendar`、`Combobox`、`Pagination`、`ContextMenu`、`NavigationMenu`、`Slider`、`Progress`、`ScrollArea`。
+
+### 主题系统
+
+- 两套主题共享语义化颜色令牌：background、surface、foreground、muted、border、secondary、primary、destructive、success、warning、info。
+- 通过 `color-mix()` 在运行时派生柔和底色、边框、悬停状态与焦点环，自定义强调色也能在所有组件中保持一致。
+- 提供 `createThemeCSS()` 工具函数与六套经对比度校验的强调色预设：violet、blue、emerald、amber、rose、neutral。
+- 支持局部主题作用域，以及让浮层继承预览容器主题的 `PortalContainerProvider`。
+- 可通过 CSS 变量自定义基础圆角、字体、间距、阴影、动效与 z-index 层级。
+
+### Hooks 与工具函数
+
+- `useTheme`、`useToast`、`useMediaQuery`、`useCopyToClipboard` 与 `useControllableState`。
+- 基于 `clsx` 与 `tailwind-merge` 的类名合并工具 `cn()`。
+- 与 `Pagination` 使用相同范围逻辑的 `getPaginationItems()`，便于构建自定义分页器。
+
+### 工程与文档
+
+- 基于 Vitest 与 React Testing Library 的测试套件，覆盖每个组件的渲染、属性、交互、禁用状态、边界情况与主题。
+- 基于 Playwright 的文档站端到端测试，覆盖主题切换、组件实时预览与中文文档。
+- 可正常构建的 Next.js App Router 与 Vite 集成示例。
+- 已配置 Changesets，用于版本管理与 npm 发布。
+- 官方文档站提供完整中文界面与中文文档，并支持中英文切换。
+
+### 已知说明
+
+- 日期使用浏览器所在时区。
+- `Input` 的 `size` 属性用于视觉尺寸（`"sm" | "md" | "lg"`），替代原生数字 `size` 属性。
+- 使用 `createThemeCSS()` 创建的自定义主题需要支持 `light-dark()` 的现代浏览器。

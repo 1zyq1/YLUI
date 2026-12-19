@@ -10,8 +10,9 @@ YLUI is a modern React 19 UI component library with a restrained, Linear / Verce
 - **React Server Components ready** — static components stay on the server; interactive modules declare their own `"use client"` boundary
 - **Tree-shakeable ESM** with complete TypeScript declarations and React as a peer dependency
 - **Accessible primitives** powered by Radix UI and cmdk, covered by Vitest, Testing Library and Playwright
+- **Bilingual documentation** — complete English and Simplified Chinese UI and docs with an EN / 中文 language switch
 
-The official documentation site is built with Next.js App Router and uses YLUI itself. The project intentionally has no logo mark: the site brand is plain text only.
+The official documentation site is built with Next.js App Router and uses YLUI itself. Every guide and component page is available in English (`/docs`) and Simplified Chinese (`/zh/docs`). The project intentionally has no logo mark: the site brand is plain text only.
 
 ---
 
@@ -45,7 +46,7 @@ See the [installation guide](apps/docs/app/docs/installation/page.tsx) and the l
 ylui/
 ├── apps/
 │   └── docs/                  # Official Next.js documentation site (MDX enabled)
-│       ├── app/               # Routes: landing, guides, components, hooks, changelog
+│       ├── app/               # Routes: landing, guides, components, hooks, changelog (EN + /zh)
 │       ├── components/        # Docs UI, previews and demos
 │       ├── content/           # MDX content (changelog)
 │       └── e2e/               # Playwright end-to-end tests

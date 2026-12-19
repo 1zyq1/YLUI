@@ -5,6 +5,9 @@ import { Check, Copy, Terminal } from "lucide-react";
 
 import { cn, useCopyToClipboard } from "ylui";
 
+import { getDictionary } from "@/lib/i18n/config";
+import { useDocsLocale } from "@/lib/i18n/use-docs-locale";
+
 function normalizeCode(code: string): string {
   return code.replace(/^\n+/, "").replace(/\s+$/, "");
 }
@@ -18,12 +21,14 @@ export interface CopyButtonProps {
 }
 
 export function CopyButton({ text, label = "Copy", className, onDark = false }: CopyButtonProps) {
+  const t = getDictionary(useDocsLocale());
   const { copied, copy } = useCopyToClipboard({ timeout: 1800 });
+  const displayLabel = copied ? t.common.copied : label;
   return (
     <button
       type="button"
       onClick={() => void copy(text)}
-      aria-label={copied ? "Copied" : label}
+      aria-label={displayLabel}
       className={cn(
         "inline-flex h-7 items-center gap-1.5 rounded-[4px] px-2 text-[12px] font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2",
         onDark
@@ -37,7 +42,7 @@ export function CopyButton({ text, label = "Copy", className, onDark = false }: 
       ) : (
         <Copy className="size-3.5" aria-hidden="true" />
       )}
-      <span>{copied ? "Copied" : label}</span>
+      <span>{displayLabel}</span>
     </button>
   );
 }
@@ -63,6 +68,7 @@ export function CodeBlock({
   showHeader = true,
   actions,
 }: CodeBlockProps) {
+  const t = getDictionary(useDocsLocale());
   const value = normalizeCode(code);
   return (
     <div
@@ -79,7 +85,7 @@ export function CodeBlock({
           </div>
           <div className="flex shrink-0 items-center gap-1">
             {actions}
-            <CopyButton text={value} label="Copy code" onDark />
+            <CopyButton text={value} label={t.common.copyCode} onDark />
           </div>
         </div>
       ) : null}
@@ -97,6 +103,7 @@ export interface CommandSnippetProps {
 
 /** Compact install command with a copy action, used on landing and install pages. */
 export function CommandSnippet({ command, className }: CommandSnippetProps) {
+  const t = getDictionary(useDocsLocale());
   return (
     <div
       className={cn(
@@ -106,7 +113,7 @@ export function CommandSnippet({ command, className }: CommandSnippetProps) {
     >
       <span className="select-none text-muted-foreground">$</span>
       <span className="truncate">{command}</span>
-      <CopyButton text={command} label="Copy install command" className="ml-1 h-7 px-2" />
+      <CopyButton text={command} label={t.common.copyInstall} className="ml-1 h-7 px-2" />
     </div>
   );
 }

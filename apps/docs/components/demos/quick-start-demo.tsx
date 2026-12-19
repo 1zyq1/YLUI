@@ -13,7 +13,10 @@ import {
   Label,
 } from "ylui";
 
+import { useDocsLocale } from "@/lib/i18n/use-docs-locale";
+
 export function QuickStartDemo() {
+  const zh = useDocsLocale() === "zh";
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
@@ -26,9 +29,11 @@ export function QuickStartDemo() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle className="text-[16px]">Stay in the loop</CardTitle>
+        <CardTitle className="text-[16px]">{zh ? "订阅产品动态" : "Stay in the loop"}</CardTitle>
         <CardDescription>
-          Get release notes and new component announcements. No spam, ever.
+          {zh
+            ? "获取版本说明与新组件发布通知，绝无垃圾邮件。"
+            : "Get release notes and new component announcements. No spam, ever."}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -41,16 +46,18 @@ export function QuickStartDemo() {
               <Check className="size-3" aria-hidden="true" />
             </span>
             <div className="text-[13px] leading-5">
-              <p className="font-medium text-foreground">You&apos;re on the list</p>
+              <p className="font-medium text-foreground">{zh ? "订阅成功" : "You're on the list"}</p>
               <p className="text-muted-foreground">
-                We&apos;ll send updates to <span className="font-medium text-foreground">{email}</span>.
+                {zh ? "我们会将最新动态发送至 " : "We'll send updates to "}
+                <span className="font-medium text-foreground">{email}</span>
+                {zh ? "。" : "."}
               </p>
             </div>
           </div>
         ) : (
           <form className="grid gap-4" onSubmit={handleSubmit}>
             <div className="grid gap-1.5">
-              <Label htmlFor="quickstart-email">Email address</Label>
+              <Label htmlFor="quickstart-email">{zh ? "邮箱地址" : "Email address"}</Label>
               <Input
                 id="quickstart-email"
                 type="email"
@@ -61,7 +68,7 @@ export function QuickStartDemo() {
               />
             </div>
             <Button type="submit" className="w-full">
-              Subscribe
+              {zh ? "订阅" : "Subscribe"}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Button>
           </form>

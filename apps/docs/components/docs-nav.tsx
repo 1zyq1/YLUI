@@ -13,12 +13,13 @@ import {
   DialogTitle,
 } from "ylui";
 
+import { getDictionary, localizeHref, stripLocale, type Locale } from "@/lib/i18n/config";
+import { useDocsLocale } from "@/lib/i18n/use-docs-locale";
 import {
   componentCategories,
   getComponentMeta,
   getComponentsByCategory,
 } from "@/lib/component-meta";
-import { foundationNav, guideNav } from "@/lib/site";
 
 interface NavLink {
   label: string;
@@ -54,13 +55,7 @@ function SidebarLink({
   );
 }
 
-function NavSection({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
+function NavSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
       <h2 className="px-2 text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
@@ -71,42 +66,59 @@ function NavSection({
   );
 }
 
-function isLinkActive(pathname: string, href: string): boolean {
-  if (href === "/docs") return pathname === "/docs";
-  return pathname === href;
+function guideLinks(locale: Locale, t: ReturnType<typeof getDictionary>): NavLink[] {
+  return [
+    { label: t.guideTitles.introduction, href: localizeHref(locale, "/docs") },
+    { label: t.guideTitles.installation, href: localizeHref(locale, "/docs/installation") },
+    { label: t.guideTitles.quickStart, href: localizeHref(locale, "/docs/quick-start") },
+  ];
+}
+
+function foundationLinks(locale: Locale, t: ReturnType<typeof getDictionary>): NavLink[] {
+  return [
+    { label: t.guideTitles.theming, href: localizeHref(locale, "/docs/theming") },
+    { label: t.guideTitles.colors, href: localizeHref(locale, "/docs/colors") },
+    { label: t.guideTitles.typography, href: localizeHref(locale, "/docs/typography") },
+    { label: t.guideTitles.customization, href: localizeHref(locale, "/docs/customization") },
+    { label: t.guideTitles.accessibility, href: localizeHref(locale, "/docs/accessibility") },
+  ];
 }
 
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const locale = useDocsLocale();
+  const t = getDictionary(locale);
+  const basePath = stripLocale(pathname);
+  const isActive = (href: string) => basePath === href;
 
   return (
-    <nav aria-label="Documentation" className="flex flex-col gap-6">
-      <NavSection title="Getting Started">
-        {guideNav.map((link) => (
+    <nav aria-label={t.nav.sidebarAria} className="flex flex-col gap-6">
+      <NavSection title={t.nav.gettingStarted}>
+        {guideLinks(locale, t).map((link) => (
           <SidebarLink
             key={link.href}
             link={link}
-            active={isLinkActive(pathname, link.href)}
+            active={isActive(stripLocale(link.href))}
             onNavigate={onNavigate}
           />
         ))}
       </NavSection>
 
-      <NavSection title="Foundations">
-        {foundationNav.map((link) => (
+      <NavSection title={t.nav.foundations}>
+        {foundationLinks(locale, t).map((link) => (
           <SidebarLink
             key={link.href}
             link={link}
-            active={isLinkActive(pathname, link.href)}
+            active={isActive(stripLocale(link.href))}
             onNavigate={onNavigate}
           />
         ))}
       </NavSection>
 
-      <NavSection title="Components">
+      <NavSection title={t.nav.components}>
         <SidebarLink
-          link={{ label: "Overview", href: "/docs/components" }}
-          active={pathname === "/docs/components"}
+          link={{ label: t.nav.overview, href: localizeHref(locale, "/docs/components") }}
+          active={basePath === "/docs/components"}
           onNavigate={onNavigate}
         />
         {componentCategories.map((category) => {
@@ -114,14 +126,17 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           return (
             <div key={category.name} className="mt-3 first-of-type:mt-2">
               <p className="px-3 pb-1 text-[11px] font-medium text-muted-foreground/80">
-                {category.name}
+                {t.categoryNames[category.name]}
               </p>
               <div className="flex flex-col gap-0.5">
                 {items.map((item) => (
                   <SidebarLink
                     key={item.slug}
-                    link={{ label: item.name, href: `/docs/components/${item.slug}` }}
-                    active={pathname === `/docs/components/${item.slug}`}
+                    link={{
+                      label: item.name,
+                      href: localizeHref(locale, `/docs/components/${item.slug}`),
+                    }}
+                    active={basePath === `/docs/components/${item.slug}`}
                     onNavigate={onNavigate}
                     nested
                   />
@@ -132,15 +147,15 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         })}
       </NavSection>
 
-      <NavSection title="More">
+      <NavSection title={t.nav.more}>
         <SidebarLink
-          link={{ label: "Hooks", href: "/docs/hooks" }}
-          active={pathname === "/docs/hooks"}
+          link={{ label: t.nav.hooks, href: localizeHref(locale, "/docs/hooks") }}
+          active={basePath === "/docs/hooks"}
           onNavigate={onNavigate}
         />
         <SidebarLink
-          link={{ label: "Changelog", href: "/docs/changelog" }}
-          active={pathname === "/docs/changelog"}
+          link={{ label: t.nav.changelog, href: localizeHref(locale, "/docs/changelog") }}
+          active={basePath === "/docs/changelog"}
           onNavigate={onNavigate}
         />
       </NavSection>
@@ -149,13 +164,15 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 export function DocsSidebar() {
+  const locale = useDocsLocale();
+  const t = getDictionary(locale);
   return (
     <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-[264px] shrink-0 overflow-y-auto border-r border-border px-4 py-6 lg:block">
       <SidebarNav />
       <p className="mt-8 px-2 text-[11px] leading-5 text-muted-foreground/80">
-        YLUI v0.1.0 · React 19
+        {t.nav.sidebarFooter}
         <br />
-        Minimal. Consistent. Beautiful.
+        {t.nav.sidebarSlogan}
       </p>
     </aside>
   );
@@ -163,10 +180,13 @@ export function DocsSidebar() {
 
 export function DocsMobileNav() {
   const pathname = usePathname();
+  const locale = useDocsLocale();
+  const t = getDictionary(locale);
+  const basePath = stripLocale(pathname);
   const [open, setOpen] = useState(false);
 
-  const slug = pathname.startsWith("/docs/components/")
-    ? pathname.replace("/docs/components/", "")
+  const slug = basePath.startsWith("/docs/components/")
+    ? basePath.replace("/docs/components/", "")
     : null;
   const currentTitle = slug ? getComponentMeta(slug)?.name : null;
 
@@ -174,19 +194,19 @@ export function DocsMobileNav() {
     <>
       <div className="sticky top-14 z-30 flex h-12 items-center justify-between gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-xl lg:hidden">
         <span className="truncate text-[13px] font-medium text-foreground">
-          {currentTitle ?? "Documentation"}
+          {currentTitle ?? t.nav.docsTitle}
         </span>
         <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
           <Menu className="size-3.5" aria-hidden="true" />
-          Browse docs
+          {t.nav.browseDocs}
         </Button>
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[82dvh] max-w-[340px] overflow-y-auto p-5">
           <DialogHeader>
-            <DialogTitle>Documentation</DialogTitle>
-            <DialogDescription>Guides, foundations, components and hooks.</DialogDescription>
+            <DialogTitle>{t.nav.mobileTitle}</DialogTitle>
+            <DialogDescription>{t.nav.mobileDesc}</DialogDescription>
           </DialogHeader>
           <div className="mt-2">
             <SidebarNav onNavigate={() => setOpen(false)} />

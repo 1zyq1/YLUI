@@ -21,11 +21,13 @@ import {
   type AccentName,
 } from "ylui";
 
+import { useDocsLocale } from "@/lib/i18n/use-docs-locale";
 import { CodeBlock } from "./code-block";
 
 type PreviewMode = "light" | "dark";
 
 export function ThemeCustomizer() {
+  const zh = useDocsLocale() === "zh";
   const [accent, setAccent] = useState<AccentName>("violet");
   const [radius, setRadius] = useState(4);
   const [mode, setMode] = useState<PreviewMode>("light");
@@ -44,8 +46,14 @@ export function ThemeCustomizer() {
       <div className="grid gap-5 border-b border-border p-5 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="grid gap-5">
           <div>
-            <p className="text-[12px] font-medium text-foreground">Accent color</p>
-            <div className="mt-2.5 flex flex-wrap gap-2" role="group" aria-label="Accent color">
+            <p className="text-[12px] font-medium text-foreground">
+              {zh ? "强调色" : "Accent color"}
+            </p>
+            <div
+              className="mt-2.5 flex flex-wrap gap-2"
+              role="group"
+              aria-label={zh ? "强调色" : "Accent color"}
+            >
               {accentNames.map((name) => {
                 const option = accentPresets[name];
                 const active = accent === name;
@@ -78,12 +86,14 @@ export function ThemeCustomizer() {
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <div className="flex items-center justify-between text-[12px]">
-                <span className="font-medium text-foreground">Base radius</span>
+                <span className="font-medium text-foreground">
+                  {zh ? "基础圆角" : "Base radius"}
+                </span>
                 <span className="font-mono text-muted-foreground tabular-nums">{radius}px</span>
               </div>
               <div className="mt-3.5">
                 <Slider
-                  aria-label="Base radius"
+                  aria-label={zh ? "基础圆角" : "Base radius"}
                   value={[radius]}
                   min={2}
                   max={8}
@@ -92,21 +102,25 @@ export function ThemeCustomizer() {
                 />
               </div>
               <p className="mt-2 text-[11px] text-muted-foreground">
-                Scales controls, cards and dialogs together.
+                {zh
+                  ? "同步缩放控件、卡片与对话框。"
+                  : "Scales controls, cards and dialogs together."}
               </p>
             </div>
 
             <div>
-              <p className="text-[12px] font-medium text-foreground">Preview mode</p>
+              <p className="text-[12px] font-medium text-foreground">
+                {zh ? "预览模式" : "Preview mode"}
+              </p>
               <div
                 className="mt-2.5 inline-flex rounded-[6px] border border-border bg-muted p-0.5"
                 role="group"
-                aria-label="Preview mode"
+                aria-label={zh ? "预览模式" : "Preview mode"}
               >
                 {(
                   [
-                    { value: "light", label: "Light", icon: Sun },
-                    { value: "dark", label: "Dark", icon: Moon },
+                    { value: "light", label: zh ? "浅色" : "Light", icon: Sun },
+                    { value: "dark", label: zh ? "深色" : "Dark", icon: Moon },
                   ] as const
                 ).map((option) => {
                   const Icon = option.icon;
@@ -130,14 +144,16 @@ export function ThemeCustomizer() {
                 })}
               </div>
               <p className="mt-2 text-[11px] text-muted-foreground">
-                Same CSS variables, both color modes.
+                {zh ? "同一组 CSS 变量，适配两种模式。" : "Same CSS variables, both color modes."}
               </p>
             </div>
           </div>
         </div>
 
         <div className="rounded-[10px] border border-border bg-background p-4">
-          <p className="text-[12px] font-medium text-foreground">Generated overrides</p>
+          <p className="text-[12px] font-medium text-foreground">
+            {zh ? "生成的覆盖变量" : "Generated overrides"}
+          </p>
           <div className="mt-3 grid gap-2 font-mono text-[11.5px] leading-5 text-muted-foreground">
             <p className="truncate">
               <span className="text-foreground">--yl-primary</span>: light-dark(
@@ -152,8 +168,17 @@ export function ThemeCustomizer() {
             </p>
           </div>
           <p className="mt-3 text-[11.5px] leading-5 text-muted-foreground">
-            Tints, hover states and focus rings re-derive automatically with{" "}
-            <code className="font-mono">color-mix()</code> — no extra variables to maintain.
+            {zh ? (
+              <>
+                色调、悬停状态与焦点环会通过 <code className="font-mono">color-mix()</code>{" "}
+                自动推导，无需维护额外变量。
+              </>
+            ) : (
+              <>
+                Tints, hover states and focus rings re-derive automatically with{" "}
+                <code className="font-mono">color-mix()</code> — no extra variables to maintain.
+              </>
+            )}
           </p>
         </div>
       </div>
@@ -168,40 +193,53 @@ export function ThemeCustomizer() {
             <Card className="w-full max-w-sm">
               <CardHeader>
                 <div className="flex items-center justify-between gap-3">
-                  <CardTitle className="text-[15px]">New workspace</CardTitle>
+                  <CardTitle className="text-[15px]">
+                    {zh ? "新建工作区" : "New workspace"}
+                  </CardTitle>
                   <span className="rounded-full border border-[var(--yl-primary-border)] bg-[var(--yl-primary-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--yl-primary)]">
-                    Preview
+                    {zh ? "预览" : "Preview"}
                   </span>
                 </div>
                 <CardDescription>
-                  Components inherit the accent, radius and color mode instantly.
+                  {zh
+                    ? "组件会即时继承强调色、圆角与颜色模式。"
+                    : "Components inherit the accent, radius and color mode instantly."}
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid gap-4">
                 <div className="grid gap-1.5">
-                  <Label htmlFor="customizer-workspace">Workspace name</Label>
-                  <Input id="customizer-workspace" defaultValue="Acme Design" />
+                  <Label htmlFor="customizer-workspace">
+                    {zh ? "工作区名称" : "Workspace name"}
+                  </Label>
+                  <Input
+                    id="customizer-workspace"
+                    defaultValue={zh ? "Acme 设计团队" : "Acme Design"}
+                  />
                 </div>
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-[13px] font-medium text-foreground">Public preview</p>
-                    <p className="text-[12px] text-muted-foreground">Anyone with the link can view.</p>
+                    <p className="text-[13px] font-medium text-foreground">
+                      {zh ? "公开预览" : "Public preview"}
+                    </p>
+                    <p className="text-[12px] text-muted-foreground">
+                      {zh ? "拥有链接的任何人均可查看。" : "Anyone with the link can view."}
+                    </p>
                   </div>
-                  <Switch aria-label="Public preview" defaultChecked />
+                  <Switch aria-label={zh ? "公开预览" : "Public preview"} defaultChecked />
                 </div>
                 <div className="grid gap-1.5">
                   <div className="flex items-center justify-between text-[12px]">
-                    <span className="text-muted-foreground">Storage used</span>
+                    <span className="text-muted-foreground">{zh ? "已用存储" : "Storage used"}</span>
                     <span className="font-medium text-foreground tabular-nums">64%</span>
                   </div>
-                  <Progress value={64} size="sm" aria-label="Storage used" />
+                  <Progress value={64} size="sm" aria-label={zh ? "已用存储" : "Storage used"} />
                 </div>
               </CardContent>
               <CardFooter className="justify-end">
                 <Button variant="outline" size="sm">
-                  Cancel
+                  {zh ? "取消" : "Cancel"}
                 </Button>
-                <Button size="sm">Create workspace</Button>
+                <Button size="sm">{zh ? "创建工作区" : "Create workspace"}</Button>
               </CardFooter>
             </Card>
           </div>

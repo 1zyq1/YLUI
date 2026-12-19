@@ -1,4 +1,7 @@
 import { componentMeta } from "../component-meta";
+import { getComponentDescriptionZh } from "../i18n/component-meta-zh";
+import type { Locale } from "../i18n/config";
+import { zhDocs } from "./zh";
 import { p0Docs } from "./p0";
 import { p1Docs } from "./p1";
 import { p2Docs } from "./p2";
@@ -13,10 +16,36 @@ for (const meta of componentMeta) {
   if (!docsBySlug.has(meta.slug)) {
     throw new Error(`Missing documentation entry for component: ${meta.slug}`);
   }
+  if (!zhDocs[meta.slug]) {
+    throw new Error(`Missing Chinese documentation entry for component: ${meta.slug}`);
+  }
 }
 
 export function getComponentDoc(slug: string): ComponentDoc | undefined {
   return docsBySlug.get(slug);
+}
+
+/** Component documentation localized for the given locale. */
+export function getLocalizedComponentDoc(
+  slug: string,
+  locale: Locale,
+): ComponentDoc | undefined {
+  const base = docsBySlug.get(slug);
+  if (!base) return undefined;
+  if (locale === "en") return base;
+  const zh = zhDocs[slug];
+  if (!zh) return base;
+  return {
+    ...base,
+    meta: {
+      ...base.meta,
+      description: getComponentDescriptionZh(slug) || base.meta.description,
+    },
+    usage: zh.usage,
+    variants: zh.variants ?? base.variants,
+    props: zh.props,
+    accessibility: zh.accessibility,
+  };
 }
 
 export function getAdjacentDocs(slug: string): {

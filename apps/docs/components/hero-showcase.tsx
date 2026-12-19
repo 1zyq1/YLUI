@@ -50,8 +50,18 @@ const initialTasks: Task[] = [
   },
 ];
 
+import { useDocsLocale } from "@/lib/i18n/use-docs-locale";
+
+const initialTasksZh: Task[] = [
+  { id: "tokens", title: "敲定设计令牌", meta: "颜色、圆角、动效与字体", tag: "设计", done: true },
+  { id: "a11y", title: "审查键盘导航", meta: "每一个浮层、菜单与日期控件", tag: "无障碍", done: true },
+  { id: "docs", title: "发布组件文档", meta: "实时预览、代码与 API 表格", tag: "文档", done: true },
+  { id: "release", title: "创建首个公开版本", meta: "v0.1.0 · npm 包与 changeset", tag: "发布", done: false },
+];
+
 export function HeroShowcase() {
-  const [tasks, setTasks] = useState(initialTasks);
+  const zh = useDocsLocale() === "zh";
+  const [tasks, setTasks] = useState(zh ? initialTasksZh : initialTasks);
   const completed = tasks.filter((task) => task.done).length;
   const percent = Math.round((completed / tasks.length) * 100);
 
@@ -73,7 +83,7 @@ export function HeroShowcase() {
             <span className="truncate">app.ylui.dev/overview</span>
           </div>
           <Badge variant="secondary" size="sm" className="hidden sm:inline-flex">
-            Live demo
+            {zh ? "实时演示" : "Live demo"}
           </Badge>
         </div>
 
@@ -81,15 +91,21 @@ export function HeroShowcase() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
-                Workspace
+                {zh ? "工作区" : "Workspace"}
               </p>
               <h3 className="mt-1 text-[18px] font-semibold tracking-[-0.02em] text-foreground">
-                Launch checklist
+                {zh ? "发布清单" : "Launch checklist"}
               </h3>
             </div>
             <Badge variant={percent === 100 ? "success" : "primary"} size="sm">
               <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
-              {percent === 100 ? "Ready to ship" : "On track"}
+              {zh
+                ? percent === 100
+                  ? "可以发布"
+                  : "进展顺利"
+                : percent === 100
+                  ? "Ready to ship"
+                  : "On track"}
             </Badge>
           </div>
 
@@ -133,10 +149,16 @@ export function HeroShowcase() {
 
           <div className="rounded-[10px] border border-border bg-background p-4">
             <div className="flex items-center justify-between gap-3 text-[12px]">
-              <span className="font-medium text-foreground">Release readiness</span>
+              <span className="font-medium text-foreground">
+                {zh ? "发布就绪度" : "Release readiness"}
+              </span>
               <span className="text-muted-foreground tabular-nums">{percent}%</span>
             </div>
-            <Progress value={percent} aria-label="Release readiness" className="mt-2.5" />
+            <Progress
+              value={percent}
+              aria-label={zh ? "发布就绪度" : "Release readiness"}
+              className="mt-2.5"
+            />
             <div className="mt-3.5 flex items-center justify-between gap-3">
               <div className="flex -space-x-2">
                 {["AL", "GH", "AT"].map((initials) => (
@@ -150,7 +172,9 @@ export function HeroShowcase() {
                 ))}
               </div>
               <span className="text-[11px] text-muted-foreground">
-                {completed} of {tasks.length} tasks complete
+                {zh
+                  ? `已完成 ${completed} / ${tasks.length} 项任务`
+                  : `${completed} of ${tasks.length} tasks complete`}
               </span>
             </div>
           </div>
