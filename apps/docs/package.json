@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --port 3000",
-    "prebuild": "npm run build:packages --prefix ../..",
+    "prebuild": "node ../../scripts/ensure-workspace-node-modules.mjs && npm run build:packages --prefix ../..",
     "build": "next build",
     "start": "next start --port 3000",
     "typecheck": "tsc --noEmit",
